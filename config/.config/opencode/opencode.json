@@ -1,0 +1,31 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "omlx": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "oMLX",
+      "options": {
+        "baseURL": "http://127.0.0.1:8000/v1",
+        "apiKey": "4123*"
+      },
+      "models": {
+        "gpt-oss-20b-MXFP4-Q8": {
+          "name": "gpt-oss-20b-MXFP4-Q8",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 32768,
+            "output": 32768
+          }
+        }
+      }
+    }
+  },
+  "model": "omlx/gpt-oss-20b-MXFP4-Q8"
+}

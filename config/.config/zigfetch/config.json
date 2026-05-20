@@ -1,0 +1,50 @@
+{
+  "ascii_abs_path": "/Users/leonardonapoles/Desktop/apple_ascii_art/appleIIc.txt",
+  "modules": [
+    {
+      "type": "os",
+      "key": "OS",
+      "key_color": "#61BB46"
+    },
+    {
+      "type": "kernel",
+      "key": "Kernel",
+      "key_color": "#FDB827"
+    },
+    {
+      "type": "uptime",
+      "key": "Uptime",
+      "key_color": "#F5821F"
+    },
+    {
+      "type": "packages",
+      "key": "Packages",
+      "key_color": "#E03A3E"
+    },
+    {
+      "type": "shell",
+      "key": "Shell",
+      "key_color": "#963D97"
+    },
+    {
+      "type": "cpu",
+      "key": "Chip",
+      "key_color": "#009DDC"
+    },
+    {
+      "type": "ram",
+      "key": "Unified Memory",
+      "key_color": "#61BB46"
+    },
+    {
+      "type": "swap",
+      "key": "Swap",
+      "key_color": "#FDB827"
+    },
+    {
+      "type": "disk",
+      "key": "Storage",
+      "key_color": "#F5821F"
+    }
+  ]
+}
