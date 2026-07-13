@@ -80,7 +80,7 @@ end
 -- Surround
 
 local function surround_basic()
-    km({ "v", "n" }, "<leader>x", function() Manual_surround() end, { desc = "Surround selection" })
+    km({ "v" }, "<leader>x", function() Manual_surround() end, { desc = "Surround selection" })
 end
 
 
@@ -107,7 +107,7 @@ local function cmd_mode_edit()
     -- Note: Disabled - was causing Lazy dashboard freeze
     -- km({"n","c","i"}, "<C- >", function() Cmdline_buff_control() end,
     --     { desc = "Toggle command line buffer" })
-    km({ "n", "c" }, "<C-;>", "<C-c><C-c><C-c>q:k", { desc = "Open command history" })
+    km({ "c" }, "<C-;>", "<C-c><C-c><C-c>q:k", { desc = "Open command history" })
     -- km("v", "<C- >", ":", { desc = "Enter command mode" })
 end
 
@@ -359,7 +359,7 @@ local function quality_of_life_extras()
 
     -- Format buffer
     km("n", "<leader>cf", function()
-        vim.lsp.buf.format({ async = true })
+        require("conform").format({ async = true, lsp_fallback = true })
     end, { desc = "Format buffer" })
 
     -- Jump to last edit

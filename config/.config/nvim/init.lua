@@ -20,10 +20,10 @@ require("lazy").setup({
 	require('colorscheme.gruvbox'),
 
 	-- Navigation
-	require('plugin.surround'),
+	require('plugin.mini_surround'),
 	require('plugin._leap'),
 	require('plugin._flash'),
-	require('plugin._telescope'),
+	require('plugin.picker'),
 	require('plugin.oil'),
 	require('plugin.neo_tree'),
 	require('plugin.harpoon2'),
@@ -31,15 +31,16 @@ require("lazy").setup({
 	-- Editing
 	require('plugin.undotree'),
 	require('plugin.treesitter_textobjects'),
-	{ 'numToStr/Comment.nvim', opts = {}, lazy = false }, -- gcc/gc for commenting
 
 	-- Syntax
 	require('ui.treesitter'),
 
 	-- LSP
 	require('lsp.lsp_config'),
-	require('lsp.cmp'),
+	require('lsp.blink_cmp'),
 	require('lsp._lazydev'),
+	require('plugin.conform'),
+	require('plugin.lint'),
 	require('plugin.trouble'),
 	require('plugin.java'), -- nvim-jdtls
 
@@ -50,7 +51,6 @@ require("lazy").setup({
 	require('plugin.octo'),
 
 	-- UI
-	require('plugin.wilder'),
 	require('plugin.whichkey'),
 	require('ui._tabby'),
 	require('ui.nvim_web_devicons'),

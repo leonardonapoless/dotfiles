@@ -2,8 +2,7 @@
 -- System checks (runs once at startup)
 
 local function warn(msg, level, opts)
-	-- Resolve lazily: Notify (snacks) may not exist yet at require-time
-	local notify_fn = Notify or vim.notify
+	local notify_fn = (type(Snacks) == "table" and Snacks.notify) or vim.notify
 	notify_fn(msg, level, opts)
 end
 

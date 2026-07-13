@@ -94,7 +94,7 @@ function Manual_surround()
 
 	local input      = vim.fn.input('>')
 	local input_end  = invert_simple(input)
-	local expression = esc .. "`>a" .. input_end .. esc .. "`<i" .. input .. esc .. "lm<" .. "`>" .. #input .. "lm>"
+	local expression = esc .. "`>a" .. input_end .. esc .. "`<i" .. input .. esc .. "lm<`>m>"
 
 	vim.api.nvim_feedkeys(expression, "xn", false)
 end
@@ -107,9 +107,9 @@ function Block_indent()
 
 	-- local indent_size = vim.o.shiftwidth
 	local function reach_back(input)
-		if #input == 1 then input = "[" .. input .. "]" end
-		vim.api.nvim_feedkeys(esc .. [[:silent g/\v%.l((]] .. input .. [[)|(^))/]] .. cr .. "N", "xn", false)
-		-- silent g/\v%.l(([(])|(^.))/
+		local escaped = vim.fn.escape(input, '\\/.$^~[]{}()*+?|')
+		if vim.fn.strchars(escaped) == 1 then escaped = "[" .. escaped .. "]" end
+		vim.api.nvim_feedkeys(esc .. [[:silent g/\v%.l((]] .. escaped .. [[)|(^))/]] .. cr .. "N", "xn", false)
 		vim.cmd("noh")
 	end
 
@@ -143,12 +143,14 @@ function Block_indent()
 
 
 
-	vim.api.nvim_feedkeys(esc .. [[:silent '<,'>g/\%V.\+/]] .. cr .. cr .. "n", "xn", false)
+	vim.api.nvim_feedkeys(esc .. [[:silent '<,'>g/\%V.\+/]] .. cr .. "n", "xn", false)
 	local positions = create_target_col_table()
 	local input = vim.fn.input('>')
-	-- vim.api.nvim_feedkeys(esc..[[:silent g/\v%.l((]]..input..[[)|(^))/]]..cr.."N","xn", false)
+	
+	if input == "" or input == nil then return end
 
-	for _, cordinates in pairs(positions) do
+	for i = #positions, 1, -1 do
+		local cordinates = positions[i]
 		vim.api.nvim_win_set_cursor(0, { cordinates[1], cordinates[2] }) -- move the cursor the the col_pivot
 		reach_back(input)                                          -- use reach back
 
