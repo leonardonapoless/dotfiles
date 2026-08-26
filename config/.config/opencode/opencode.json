@@ -27,5 +27,8 @@
       }
     }
   },
-  "model": "omlx/gpt-oss-20b-MXFP4-Q8"
+  "model": "omlx/gpt-oss-20b-MXFP4-Q8",
+  "plugin": [
+    "./plugins/caveman/plugin.js"
+  ]
 }

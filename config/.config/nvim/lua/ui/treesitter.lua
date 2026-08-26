@@ -9,7 +9,7 @@ return {
             ensure_installed = {
                 "javascript", "html", "css", "python", "go", "c", "lua",
                 "vim", "vimdoc", "query", "bash", "json",
-                "typescript", "tsx",
+                "typescript", "tsx", "angular",
                 -- "swift", -- Requires tree-sitter CLI > 0.26.8 (--no-bindings flag). Re-enable after `cargo install tree-sitter-cli`.
                 "cpp",
                 "odin",

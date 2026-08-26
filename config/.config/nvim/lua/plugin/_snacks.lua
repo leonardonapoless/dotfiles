@@ -110,7 +110,7 @@ return {
             priority = priority or 6
             opts['title'] = opts['title'] or 'Notify'
 
-            snacks.notifier(string, priority, opts)
+            snacks.notify(string, priority, opts)
         end
     end
 

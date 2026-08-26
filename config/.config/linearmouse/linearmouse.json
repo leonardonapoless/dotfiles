@@ -1,5 +1,5 @@
 {
-  "$schema" : "https:\/\/schema.linearmouse.app\/0.11.2",
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.11.3",
   "schemes" : [
     {
       "if" : {
@@ -34,6 +34,30 @@
           "productID" : "0x0",
           "productName" : "Apple Internal Keyboard \/ Trackpad",
           "vendorID" : "0x0"
+        }
+      },
+      "pointer" : {
+        "disableAcceleration" : false
+      },
+      "scrolling" : {
+        "reverse" : {
+          "vertical" : false
+        }
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0x18b0",
+          "productName" : "Rapoo BT Mouse",
+          "serialNumber" : "SN123456",
+          "vendorID" : "0x24ae"
+        }
+      },
+      "scrolling" : {
+        "reverse" : {
+          "vertical" : true
         }
       }
     }

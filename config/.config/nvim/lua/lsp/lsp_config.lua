@@ -154,11 +154,22 @@ return {
                 end,
 
                 ["angularls"] = function()
+                    local mason_path = vim.fn.stdpath("data") .. "/mason/packages/angular-language-server/node_modules"
                     lspconfig.angularls.setup({
                         capabilities = capabilities,
-                        filetypes = { 'typescript', 'html' },
+                        filetypes = { 'typescript', 'html', 'typescriptreact', 'typescript.tsx', 'htmlangular' },
                         root_dir = function(fname)
-                            return vim.fs.root(fname, { 'angular.json' }) or vim.fn.getcwd()
+                            return vim.fs.root(fname, { 'angular.json', 'project.json', 'tsconfig.json', '.git' }) or vim.fn.getcwd()
+                        end,
+                        on_new_config = function(new_config, new_root_dir)
+                            new_config.cmd = {
+                                'ngserver',
+                                '--stdio',
+                                '--tsProbeLocations',
+                                table.concat({ new_root_dir .. '/node_modules', mason_path }, ','),
+                                '--ngProbeLocations',
+                                table.concat({ new_root_dir .. '/node_modules', mason_path }, ','),
+                            }
                         end,
                     })
                 end,
@@ -232,8 +243,13 @@ return {
                 map('<leader>cl', vim.lsp.codelens.run, 'Run Code Lens')
 
                 -- Diagnostics
-                map('[d', vim.diagnostic.goto_prev, 'Previous Diagnostic')
-                map(']d', vim.diagnostic.goto_next, 'Next Diagnostic')
+                if vim.diagnostic.jump then
+                    map('[d', function() vim.diagnostic.jump({ count = -1 }) end, 'Previous Diagnostic')
+                    map(']d', function() vim.diagnostic.jump({ count = 1 }) end, 'Next Diagnostic')
+                else
+                    map('[d', vim.diagnostic.goto_prev, 'Previous Diagnostic')
+                    map(']d', vim.diagnostic.goto_next, 'Next Diagnostic')
+                end
                 map('<leader>ld', vim.diagnostic.open_float, 'Show Diagnostic')
 
                 -- Workspace
@@ -245,7 +261,8 @@ return {
                 -- Inlay hints toggle
                 if vim.lsp.inlay_hint then
                     map('<leader>lh', function()
-                        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+                        local filter = { bufnr = event.buf }
+                        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
                     end, 'Toggle Inlay Hints')
                 end
 

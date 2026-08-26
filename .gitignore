@@ -1,7 +1,15 @@
 .DS_Store
-.config/Unreal Engine/
-.config/zigfetch/
-.config/gh/
-.config/qBittorrent/
-.config/mole/
-.config/StardewValley/
+**/.DS_Store
+*.bak
+
+# Unreal Engine
+**/Unreal Engine/
+**/UnrealEngine/
+
+# App caches, logs & temp state
+**/flutter/
+**/zigfetch/
+**/gh/
+**/qBittorrent/
+**/mole/
+**/StardewValley/

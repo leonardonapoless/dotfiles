@@ -1,0 +1,719 @@
+{
+  "activeProfileId" : "287D8AC8-C1CB-43BA-902B-27B15CCBCBAF",
+  "profiles" : [
+    {
+      "appLayerBindings" : {
+
+      },
+      "buttonMappings" : {
+        "a" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : true,
+          "keyCode" : 61440,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "b" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "keyCode" : 36,
+          "longHoldMapping" : {
+            "keyCode" : 36,
+            "modifiers" : {
+              "command" : true,
+              "control" : false,
+              "option" : false,
+              "shift" : false
+            },
+            "threshold" : 0.5
+          },
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "dpadDown" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "keyCode" : 125,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          },
+          "repeatMapping" : {
+            "enabled" : true,
+            "interval" : 0.05
+          }
+        },
+        "dpadLeft" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "keyCode" : 123,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          },
+          "repeatMapping" : {
+            "enabled" : true,
+            "interval" : 0.05
+          }
+        },
+        "dpadRight" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "keyCode" : 124,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          },
+          "repeatMapping" : {
+            "enabled" : true,
+            "interval" : 0.05
+          }
+        },
+        "dpadUp" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "keyCode" : 126,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          },
+          "repeatMapping" : {
+            "enabled" : true,
+            "interval" : 0.05
+          }
+        },
+        "leftBumper" : {
+          "doubleTapMapping" : {
+            "keyCode" : 47,
+            "modifiers" : {
+              "command" : true,
+              "control" : true,
+              "option" : true,
+              "shift" : false
+            },
+            "threshold" : 0.4
+          },
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : true,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : true,
+            "shift" : false
+          }
+        },
+        "leftThumbstick" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "keyCode" : 0,
+          "longHoldMapping" : {
+            "keyCode" : 48,
+            "modifiers" : {
+              "command" : true,
+              "control" : false,
+              "option" : false,
+              "shift" : false
+            },
+            "threshold" : 0.5
+          },
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : true,
+            "shift" : false
+          }
+        },
+        "leftTrigger" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "keyCode" : 105,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "menu" : {
+          "doubleTapMapping" : {
+            "keyCode" : 9,
+            "modifiers" : {
+              "command" : true,
+              "control" : false,
+              "option" : false,
+              "shift" : true
+            },
+            "threshold" : 0.4
+          },
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "keyCode" : 9,
+          "longHoldMapping" : {
+            "keyCode" : 37,
+            "modifiers" : {
+              "command" : true,
+              "control" : false,
+              "option" : false,
+              "shift" : false
+            },
+            "threshold" : 0.2
+          },
+          "modifiers" : {
+            "command" : true,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "ouraDoubleTap" : {
+          "hint" : "Center Ring",
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          },
+          "systemCommand" : {
+            "type" : "centerOuraRing"
+          }
+        },
+        "ouraTap" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : true,
+          "keyCode" : 61440,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "ouraTripleTap" : {
+          "hint" : "Toggle Ring Mouse",
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          },
+          "systemCommand" : {
+            "type" : "toggleOuraMotion"
+          }
+        },
+        "rightBumper" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : true,
+          "modifiers" : {
+            "command" : false,
+            "control" : true,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "rightThumbstick" : {
+          "doubleTapMapping" : {
+            "keyCode" : 13,
+            "modifiers" : {
+              "command" : true,
+              "control" : false,
+              "option" : false,
+              "shift" : false
+            },
+            "threshold" : 0.4
+          },
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "keyCode" : 8,
+          "modifiers" : {
+            "command" : false,
+            "control" : true,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "rightTouchpadButton" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : true,
+          "keyCode" : 61440,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "rightTouchpadTap" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : true,
+          "keyCode" : 61440,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "rightTrigger" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : true,
+          "modifiers" : {
+            "command" : true,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "share" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : true,
+          "modifiers" : {
+            "command" : true,
+            "control" : false,
+            "option" : true,
+            "shift" : false
+          }
+        },
+        "touchpadButton" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : true,
+          "keyCode" : 61440,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "touchpadTap" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : true,
+          "keyCode" : 61440,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "touchpadTwoFingerButton" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : true,
+          "keyCode" : 61441,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "touchpadTwoFingerTap" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : true,
+          "keyCode" : 61441,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "view" : {
+          "doubleTapMapping" : {
+            "keyCode" : 0,
+            "modifiers" : {
+              "command" : true,
+              "control" : false,
+              "option" : false,
+              "shift" : false
+            },
+            "threshold" : 0.4
+          },
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "keyCode" : 8,
+          "modifiers" : {
+            "command" : true,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "x" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "keyCode" : 51,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          },
+          "repeatMapping" : {
+            "enabled" : true,
+            "interval" : 0.05
+          }
+        },
+        "xbox" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "keyCode" : 49,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        "y" : {
+          "holdRepeatEnabled" : false,
+          "holdRepeatInterval" : 0.033,
+          "isHoldModifier" : false,
+          "keyCode" : 53,
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        }
+      },
+      "chordMappings" : [
+        {
+          "buttons" : [
+            "rightBumper",
+            "x"
+          ],
+          "id" : "AD98F163-B7F9-4603-AE1F-DFC6903AC1FB",
+          "keyCode" : 51,
+          "modifiers" : {
+            "command" : true,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        {
+          "buttons" : [
+            "leftBumper",
+            "view"
+          ],
+          "id" : "FF1B4BD8-3FCA-4C1D-AA1C-FAD3D60A8FBE",
+          "keyCode" : 27,
+          "modifiers" : {
+            "command" : true,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        {
+          "buttons" : [
+            "rightBumper",
+            "view"
+          ],
+          "id" : "0237336D-8C49-478C-8202-2F314445FBF7",
+          "keyCode" : 24,
+          "modifiers" : {
+            "command" : true,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        {
+          "buttons" : [
+            "menu",
+            "rightBumper"
+          ],
+          "id" : "7E9B2155-7E4B-4198-8AF7-C045343D2A27",
+          "keyCode" : 24,
+          "modifiers" : {
+            "command" : true,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        {
+          "buttons" : [
+            "dpadRight",
+            "rightBumper"
+          ],
+          "id" : "0FB9B963-4758-4091-BC5B-1DC414A883F9",
+          "keyCode" : 14,
+          "modifiers" : {
+            "command" : false,
+            "control" : true,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        {
+          "buttons" : [
+            "dpadLeft",
+            "rightBumper"
+          ],
+          "id" : "D7C164A2-F3B1-415E-BCFC-92F6295F94A1",
+          "keyCode" : 0,
+          "modifiers" : {
+            "command" : false,
+            "control" : true,
+            "option" : false,
+            "shift" : false
+          }
+        },
+        {
+          "buttons" : [
+            "menu",
+            "xbox"
+          ],
+          "hint" : "Center Mouse",
+          "id" : "0181929E-C685-4371-90D0-30DE5F514EAE",
+          "modifiers" : {
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          },
+          "systemCommand" : {
+            "command" : "osascript -l JavaScript -e 'ObjC.import(\"CoreGraphics\"); var b=$.CGDisplayBounds($.CGMainDisplayID()); $.CGWarpMouseCursorPosition($.CGPointMake(b.origin.x + b.size.width \/ 2, b.origin.y + b.size.height \/ 2));'",
+            "inTerminal" : false,
+            "type" : "shellCommand"
+          }
+        }
+      ],
+      "commandWheelActions" : [
+
+      ],
+      "controllerPreviewLayout" : "active",
+      "createdAt" : "2026-08-18T01:11:57Z",
+      "dpadPreset" : "arrows",
+      "dpadPresetWasExplicitlySelected" : true,
+      "dualSenseLEDSettings" : {
+        "batteryLightBar" : false,
+        "lightBarBrightness" : "bright",
+        "lightBarColor" : {
+          "blue" : 1,
+          "green" : 0.4,
+          "red" : 0
+        },
+        "lightBarEnabled" : true,
+        "muteButtonLED" : "off",
+        "playerLEDs" : {
+          "led1" : false,
+          "led2" : false,
+          "led3" : false,
+          "led4" : false,
+          "led5" : false
+        }
+      },
+      "gestureMappings" : [
+
+      ],
+      "id" : "287D8AC8-C1CB-43BA-902B-27B15CCBCBAF",
+      "inputLatencyMode" : "standard",
+      "isDefault" : true,
+      "joystickSettings" : {
+        "analogPrecisionCurve" : 0.35,
+        "analogPrecisionDeadzone" : 0.05,
+        "analogPrecisionMinimumSpeed" : 0.15,
+        "analogPrecisionTriggerMode" : "off",
+        "appleTVRemoteCircularInputMode" : "scroll",
+        "appleTVRemoteCircularScrollEnabled" : true,
+        "appleTVRemoteCircularScrollSensitivity" : 0.5,
+        "disableTouchpadAsMouse" : false,
+        "focusModeHapticsEnabled" : true,
+        "focusModeModifier" : {
+          "command" : true,
+          "control" : false,
+          "option" : false,
+          "shift" : false
+        },
+        "focusModeSensitivity" : 0.1,
+        "gestureCooldown" : 0.5,
+        "gestureSensitivity" : 0.5,
+        "gyroAimingDeadzone" : 0.3,
+        "gyroAimingEnabled" : false,
+        "gyroAimingSensitivity" : 0.3,
+        "invertMouseY" : false,
+        "invertScrollY" : false,
+        "leftStick" : {
+          "customDeadzone" : 0.22,
+          "customDirectionLayout" : "fourWay",
+          "customHorizontalSliceSize" : 0.75,
+          "customVerticalSliceSize" : 0.75,
+          "invertMouseY" : false,
+          "invertScrollX" : false,
+          "invertScrollY" : false,
+          "mode" : "mouse",
+          "mouseAcceleration" : 0.5,
+          "mouseDeadzone" : 0.15,
+          "mouseSensitivity" : 0.5,
+          "scrollAcceleration" : 0.5,
+          "scrollDeadzone" : 0.15,
+          "scrollSensitivity" : 0.5
+        },
+        "leftStickCustomDeadzone" : 0.22,
+        "leftStickCustomHorizontalSliceSize" : 0.75,
+        "leftStickCustomVerticalSliceSize" : 0.75,
+        "leftStickMode" : "mouse",
+        "mouseAcceleration" : 0.5,
+        "mouseDeadzone" : 0.15,
+        "mouseSensitivity" : 0.5,
+        "ouraMotion" : {
+          "adoptResetRing" : true,
+          "deadzone" : 0.3505420470505618,
+          "diagnosticsEnabled" : true,
+          "enabled" : false,
+          "horizontalBoost" : 1,
+          "invertX" : false,
+          "invertY" : false,
+          "leftTiltBoost" : 1,
+          "motionOutputEnabled" : true,
+          "orientation" : "screenPlane",
+          "sensitivity" : 0.0479656339031339,
+          "smoothing" : 0.7516045616005551,
+          "targetStick" : "left"
+        },
+        "pointerLockMouseMode" : "auto",
+        "requireActiveTouchForRegionClick" : true,
+        "rightStick" : {
+          "customDeadzone" : 0.22,
+          "customDirectionLayout" : "fourWay",
+          "customHorizontalSliceSize" : 0.75,
+          "customVerticalSliceSize" : 0.75,
+          "invertMouseY" : false,
+          "invertScrollX" : false,
+          "invertScrollY" : false,
+          "mode" : "scroll",
+          "mouseAcceleration" : 0.5,
+          "mouseDeadzone" : 0.15,
+          "mouseSensitivity" : 0.5,
+          "scrollAcceleration" : 0.5,
+          "scrollDeadzone" : 0.15,
+          "scrollSensitivity" : 0.5
+        },
+        "rightStickCustomDeadzone" : 0.22,
+        "rightStickCustomHorizontalSliceSize" : 0.75,
+        "rightStickCustomVerticalSliceSize" : 0.75,
+        "rightStickMode" : "scroll",
+        "scrollAcceleration" : 0.5,
+        "scrollBoostMultiplier" : 4,
+        "scrollDeadzone" : 0.15,
+        "scrollSensitivity" : 0.5,
+        "touchpadAcceleration" : 0.5,
+        "touchpadDeadzone" : 0.005,
+        "touchpadInvertScrollX" : false,
+        "touchpadInvertScrollY" : false,
+        "touchpadPanSensitivity" : 0.5,
+        "touchpadSensitivity" : 0.5,
+        "touchpadSmoothing" : 0.4,
+        "touchpadUseNativeZoom" : true,
+        "touchpadZoomToPanRatio" : 1.95
+      },
+      "layers" : [
+
+      ],
+      "linkedApps" : [
+
+      ],
+      "linkedControllers" : [
+
+      ],
+      "macros" : [
+
+      ],
+      "modifiedAt" : "2026-08-18T01:11:57Z",
+      "name" : "Default",
+      "onScreenKeyboardSettings" : {
+        "activateAllWindows" : true,
+        "appBarItems" : [
+
+        ],
+        "defaultTerminalApp" : "Terminal",
+        "quickTexts" : [
+
+        ],
+        "showExtendedFunctionKeys" : false,
+        "swipeTypingEnabled" : false,
+        "swipeTypingPredictionCount" : 5,
+        "swipeTypingSensitivity" : 0.5,
+        "toggleShortcutModifiers" : {
+          "command" : false,
+          "control" : false,
+          "option" : false,
+          "shift" : false
+        },
+        "typingDelay" : 0.03,
+        "websiteLinks" : [
+
+        ],
+        "wheelAlternateModifiers" : {
+          "command" : false,
+          "control" : false,
+          "option" : false,
+          "shift" : false
+        },
+        "wheelShowsWebsites" : false
+      },
+      "scripts" : [
+
+      ],
+      "sequenceMappings" : [
+
+      ],
+      "touchpadInputMode" : "wholePad",
+      "touchpadRegionMappings" : [
+
+      ]
+    }
+  ],
+  "schemaVersion" : 5,
+  "uiScale" : 1
+}

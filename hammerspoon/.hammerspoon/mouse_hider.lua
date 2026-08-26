@@ -53,8 +53,23 @@ end
 idleFilter:subscribe(hs.window.filter.windowFocused, startIdle)
 idleFilter:subscribe(hs.window.filter.windowUnfocused, stopTracking)
 
--- Apps/games where cursor is always hidden
-local ALWAYS_APPS = { "wine64-preloader", "watch_dogs", "watch_dogs2", "Grand Theft Auto V" }
+local ALWAYS_APPS = {
+  "wine64-preloader",
+  "watch_dogs",
+  "watch_dogs2",
+  "Grand Theft Auto V",
+  "GTA5.exe",
+  "GTA5_Enhanced.exe",
+  "GTAVLauncher.exe",
+  "PlayGTAV",
+  "PlayGTAV.exe",
+  "Assassin's Creed IV Black Flag",
+  "AC4BFSP.exe",
+  "Red Dead Redemption",
+  "RDR.exe",
+  "RDR2.exe",
+  "Cyberpunk2077.exe"
+}
 local alwaysFilter = hs.window.filter.new(false)
 for _, app in ipairs(ALWAYS_APPS) do
   alwaysFilter:setAppFilter(app)

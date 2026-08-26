@@ -53,7 +53,7 @@ return {
             local buff_name = vim.fn.expand('%:t')
 
             -- if oil buffer, display full buffer path
-            if string.find(buff_path, '^' .. cwd) then
+            if string.find(buff_path, cwd, 1, true) == 1 then
                 local res = string.sub(buff_path, #cwd + 1)
                 res = (res ~= '') and res .. '/' .. buff_name or buff_name
                 return res

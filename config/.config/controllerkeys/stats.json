@@ -1,0 +1,33 @@
+{
+  "actionDetailCounts" : {
+    "leftTrigger:Press" : 1,
+    "touchpadTap:Press" : 26,
+    "touchpadTwoFingerTap:Press" : 2
+  },
+  "actionTypeCounts" : {
+    "Press" : 29
+  },
+  "appsLaunched" : 0,
+  "buttonCounts" : {
+    "leftTrigger" : 1,
+    "touchpadTap" : 26,
+    "touchpadTwoFingerTap" : 2
+  },
+  "currentStreakDays" : 1,
+  "firstSessionDate" : "2026-08-18T01:11:57Z",
+  "joystickMousePixels" : 0,
+  "keyPresses" : 1,
+  "lastSessionDate" : "2026-08-18T02:13:02Z",
+  "linksOpened" : 0,
+  "longestStreakDays" : 1,
+  "macroStepsAutomated" : 0,
+  "macrosExecuted" : 0,
+  "mouseClicks" : 28,
+  "scrollPixels" : 90837.46553263937,
+  "terminalCommandsRun" : 0,
+  "textSnippetsRun" : 0,
+  "totalSessionSeconds" : 2582.4851130247116,
+  "totalSessions" : 2,
+  "touchpadMousePixels" : 78132.84276882467,
+  "webhooksFired" : 0
+}

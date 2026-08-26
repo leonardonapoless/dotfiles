@@ -10,6 +10,8 @@ return {
       javascriptreact = { "prettier" },
       typescriptreact = { "prettier" },
       json = { "prettier" },
+      html = { "prettier" },
+      htmlangular = { "prettier" },
     },
   },
 }

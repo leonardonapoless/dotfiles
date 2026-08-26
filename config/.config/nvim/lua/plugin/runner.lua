@@ -229,12 +229,15 @@ return {
                 -- Smart port detection
                 local function detect_web_port()
                     local port = 3000
-                    if vim.fn.glob(cwd .. '/vite.config.*') ~= '' then
+                    local vite_files = vim.fn.glob(cwd .. '/vite.config.*', true, true)
+                    if #vite_files > 0 then
                         port = 5173
-                        local content = vim.fn.readfile(vim.fn.glob(cwd .. '/vite.config.*'))
-                        for _, line in ipairs(content) do
-                            local p = line:match('port:%s*(%d+)')
-                            if p then return p end
+                        local ok, content = pcall(vim.fn.readfile, vite_files[1])
+                        if ok and content then
+                            for _, line in ipairs(content) do
+                                local p = line:match('port:%s*(%d+)')
+                                if p then return p end
+                            end
                         end
                     end
                     if vim.fn.filereadable(cwd .. '/angular.json') == 1 then

@@ -379,8 +379,13 @@ local function quality_of_life_extras()
     km("n", "[l", "<cmd>lprev<cr>zz", { desc = "Prev location" })
 
     -- Diagnostic navigation
-    km("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
-    km("n", "[d", vim.diagnostic.goto_prev, { desc = "Prev diagnostic" })
+    if vim.diagnostic.jump then
+        km("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, { desc = "Next diagnostic" })
+        km("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, { desc = "Prev diagnostic" })
+    else
+        km("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+        km("n", "[d", vim.diagnostic.goto_prev, { desc = "Prev diagnostic" })
+    end
 
     -- Jump forward (opposite of C-o)
     km("n", "<C-i>", "<C-i>zz", { desc = "Jump forward (centered)" })

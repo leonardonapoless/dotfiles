@@ -1,0 +1,45 @@
+# tippen config
+# format: trigger = expansion
+# lines starting with # are comments
+
+# basics
+@@ = your.email@example.com
+/hi = Hello, how are you?
+/sig = -- John Appleseed
+/brb = Be right back!
+/ty = Thank you!
+/np = No problem, happy to help!
+
+# abbreviations
+/ngl = not gonna lie
+/asap = as soon as possible
+/tbh = to be honest
+/imo = in my opinion
+/irl = in real life
+/fyi = for your information
+/tba = to be announced
+/fomo = fear of missing out
+/wyd = what are you doing?
+/hbu = how about you?
+/idk = I don't know
+/ikr = I know, right?
+/nvm = never mind
+/omw = on my way
+/smh = shaking my head
+/afk = away from keyboard
+/diy = do it yourself
+/btw = by the way
+
+# symbols that are annoying to type
+/shrug = ¯\_(ツ)_/¯
+/arrow = →
+/check = ✓
+/bullet = •
+/tm = ™
+
+# placeholders, fill these in
+/phone = (555) 123-4567
+/addr = 123 Main St, Anytown, USA
+
+# boilerplate
+/lorem = Lorem ipsum dolor sit amet, consectetur adipiscing elit.
