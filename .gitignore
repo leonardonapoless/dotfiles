@@ -13,3 +13,13 @@
 **/qBittorrent/
 **/mole/
 **/StardewValley/
+**/eden/
+**/lichii/
+**/lock.mdb
+
+# CLI auth, tokens & secrets
+**/configstore/
+**/gcloud/
+**/firebase/
+**/.env
+**/.env.*
