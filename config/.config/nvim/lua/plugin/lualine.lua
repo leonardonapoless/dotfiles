@@ -1,139 +1,181 @@
 return {
-    'nvim-lualine/lualine.nvim',
-    dependencies = { 'nvim-tree/nvim-web-devicons' },
-    event = 'VeryLazy',
+	"nvim-lualine/lualine.nvim",
+	dependencies = { "nvim-tree/nvim-web-devicons" },
+	event = "VeryLazy",
+	config = function()
+		local function build_theme()
+			local is_noir = vim.g.colors_name == "noir"
+			local p = is_noir
+					and {
+						normal = "#ffffff",
+						insert = "#d4d4d4",
+						visual = "#b0b0b0",
+						replace = "#ff5555",
+						command = "#d4d4d4",
+						primary = "#e6e6e6",
+						muted = "#666666",
+					}
+				or {
+					normal = "#d4be98",
+					insert = "#a9b665",
+					visual = "#d8a657",
+					replace = "#ea6962",
+					command = "#7daea3",
+					primary = "#ebdbb2",
+					muted = "#7c6f64",
+				}
 
-    config = function()
-        local colors = {
-            bg = '#282828',
-            fg = '#ebdbb2',
-            yellow = '#d79921',
-            cyan = '#689d6a',
-            green = '#98971a',
-            orange = '#d65d0e',
-            magenta = '#b16286',
-            blue = '#458588',
-            red = '#cc241d',
-        }
+			local function mode_style(accent)
+				return {
+					a = { fg = accent, bg = "NONE", gui = "bold" },
+					b = { fg = p.primary, bg = "NONE" },
+					c = { fg = p.muted, bg = "NONE" },
+					x = { fg = p.muted, bg = "NONE" },
+					y = { fg = p.muted, bg = "NONE" },
+					z = { fg = p.muted, bg = "NONE" },
+				}
+			end
 
+			return {
+				normal = mode_style(p.normal),
+				insert = mode_style(p.insert),
+				visual = mode_style(p.visual),
+				replace = mode_style(p.replace),
+				command = mode_style(p.command),
+				inactive = mode_style(p.muted),
+			}
+		end
 
-        local function diff_source()
-            local gitsigns = vim.b.gitsigns_status_dict
-            if gitsigns then
-                return {
-                    added = gitsigns.added,
-                    modified = gitsigns.changed,
-                    removed = gitsigns.removed
-                }
-            end
-        end
+		local function diff_source()
+			local gs = vim.b.gitsigns_status_dict
+			if gs then
+				return { added = gs.added, modified = gs.changed, removed = gs.removed }
+			end
+		end
 
-        local function lsp_client_names()
-            local clients = vim.lsp.get_clients({ bufnr = 0 })
-            if #clients == 0 then return '' end
+		local function lsp_summary()
+			local clients = vim.lsp.get_clients({ bufnr = 0 })
+			if #clients == 0 then
+				return ""
+			end
+			if #clients == 1 then
+				return clients[1].name
+			end
+			return clients[1].name .. " +" .. (#clients - 1)
+		end
 
-            local names = {}
-            for _, client in ipairs(clients) do
-                table.insert(names, client.name)
-            end
-            return ' ' .. table.concat(names, ', ')
-        end
+		local function macro_recording()
+			local reg = vim.fn.reg_recording()
+			return reg ~= "" and ("󰑋 @" .. reg) or ""
+		end
 
-        local function macro_recording()
-            local reg = vim.fn.reg_recording()
-            if reg ~= '' then
-                return '󰑋 @' .. reg
-            end
-            return ''
-        end
+		local function cwd_path_relative()
+			local path
+			if vim.bo.filetype == "oil" then
+				local ok, oil = pcall(require, "oil")
+				if ok then
+					local dir = oil.get_current_dir()
+					if dir then
+						path = vim.fn.fnamemodify(dir, ":~")
+					end
+				end
+			end
+			if not path or path == "" then
+				path = vim.fn.expand("%:~:.")
+			end
+			if path == "" then
+				path = "[No Name]"
+			end
+			local flags = {}
+			if vim.bo.modified then
+				table.insert(flags, "+")
+			end
+			if vim.bo.readonly then
+				table.insert(flags, "󰌾")
+			end
+			return #flags > 0 and (path .. " " .. table.concat(flags, " ")) or path
+		end
 
-        local function cwd_path_relative()
-            local cwd = vim.fn.getcwd()
-            local buff_path = vim.fn.expand('%:h')
-            local buff_name = vim.fn.expand('%:t')
+		local function setup_lualine()
+			require("lualine").setup({
+				options = {
+					theme = build_theme(),
+					component_separators = "",
+					section_separators = "",
+					globalstatus = true,
+					disabled_filetypes = {
+						statusline = { "dashboard", "alpha", "snacks_dashboard" },
+					},
+				},
+				sections = {
+					lualine_a = {
+						{
+							"mode",
+							fmt = function(str)
+								return str:lower()
+							end,
+						},
+					},
+					lualine_b = {
+						{ cwd_path_relative },
+					},
+					lualine_c = {
+						{ "branch", icon = "" },
+						{
+							"diff",
+							source = diff_source,
+							symbols = { added = "+", modified = "~", removed = "-" },
+							colored = true,
+						},
+						{ macro_recording, color = "DiagnosticWarn" },
+					},
+					lualine_x = {
+						{
+							"diagnostics",
+							sources = { "nvim_diagnostic" },
+							symbols = { error = " ", warn = " ", info = " ", hint = "󰌵 " },
+						},
+						{ lsp_summary },
+						{
+							"encoding",
+							cond = function()
+								return vim.bo.fileencoding ~= "" and vim.bo.fileencoding ~= "utf-8"
+							end,
+						},
+						{
+							"fileformat",
+							cond = function()
+								return vim.bo.fileformat ~= "unix"
+							end,
+						},
+					},
+					lualine_y = {
+						{ "filetype", icon_only = true, padding = { left = 1, right = 0 } },
+					},
+					lualine_z = {
+						{
+							function()
+								return "%l:%c  %P"
+							end,
+						},
+					},
+				},
+				inactive_sections = {
+					lualine_a = {},
+					lualine_b = {},
+					lualine_c = { { "filename", path = 1 } },
+					lualine_x = { "location" },
+					lualine_y = {},
+					lualine_z = {},
+				},
+				extensions = { "neo-tree", "fugitive", "trouble", "lazy", "oil" },
+			})
+		end
 
-            -- if oil buffer, display full buffer path
-            if string.find(buff_path, cwd, 1, true) == 1 then
-                local res = string.sub(buff_path, #cwd + 1)
-                res = (res ~= '') and res .. '/' .. buff_name or buff_name
-                return res
-            end
-
-            if vim.b.current_syntax == 'oil' then
-                local res = vim.fn.substitute(buff_path, "^oil:[/][/]", "", "g")
-                return res
-            end
-
-            return buff_name
-        end
-
-        require('lualine').setup({
-            options = {
-                theme = 'gruvbox',
-                component_separators = { left = '', right = '' },
-                section_separators = { left = '', right = '' },
-                globalstatus = true,
-                disabled_filetypes = {
-                    statusline = { 'dashboard', 'alpha', 'snacks_dashboard' },
-                },
-            },
-
-            sections = {
-                lualine_a = {
-                    { 'mode', separator = { left = '' }, right_padding = 2 },
-                },
-
-                lualine_b = {
-                    { 'branch', icon = '' },
-                    {
-                        'diff',
-                        source = diff_source,
-                        symbols = { added = ' ', modified = ' ', removed = ' ' },
-                        colored = true,
-                    },
-                },
-
-                lualine_c = {
-                    { cwd_path_relative },
-                    { macro_recording,  color = { fg = colors.orange } },
-                },
-
-                lualine_x = {
-                    {
-                        'diagnostics',
-                        sources = { 'nvim_diagnostic' },
-                        symbols = {
-                            error = ' ',
-                            warn = ' ',
-                            info = ' ',
-                            hint = '󰌵 ',
-                        },
-                    },
-                    { lsp_client_names, color = { fg = colors.cyan } },
-                    { 'filetype',       icon_only = true },
-                },
-
-                lualine_y = {
-                    { 'encoding',   show_bomb = true },
-                    { 'fileformat', symbols = { unix = '', dos = '', mac = '' } },
-                    { 'progress' },
-                },
-
-                lualine_z = {
-                    { 'location', separator = { right = '' }, left_padding = 2 },
-                },
-            },
-
-            inactive_sections = {
-                lualine_a = {},
-                lualine_b = {},
-                lualine_c = { { 'filename', path = 1 } },
-                lualine_x = { 'location' },
-                lualine_y = {},
-                lualine_z = {},
-            },
-
-            extensions = { 'neo-tree', 'fugitive', 'trouble', 'lazy', 'oil' },
-        })
-    end,
+		setup_lualine()
+		vim.api.nvim_create_autocmd("ColorScheme", {
+			group = vim.api.nvim_create_augroup("user_lualine_theme", { clear = true }),
+			callback = setup_lualine,
+		})
+	end,
 }

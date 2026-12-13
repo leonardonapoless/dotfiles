@@ -1,76 +1,84 @@
--- Global utilities
-function openTerminal(path)
-	vim.cmd('silent! !warp --working-directory "' .. path .. '" & disown')
+-- Enable LuaJIT bytecode cache for faster module loading
+if vim.loader then
+	vim.loader.enable()
 end
 
-function openNeovim(path)
-	vim.cmd('silent! !warp --working-directory "' .. path .. '" -e bash -c "nvim ." & disown')
-end
-
--- Core config
-require('buffer_settings')
-require('remap_tools')
-require('remaps')
+-- Core config (sets mapleader before lazy.nvim)
+require("buffer_settings")
+require("remap_tools")
+require("remaps")
 
 -- Plugin manager
 require("lazy_bootstrap")
 require("lazy").setup({
 	-- Core
-	require('plugin._snacks'),
-	require('colorscheme.gruvbox'),
+	require("plugin._snacks"),
+	require("colorscheme.gruvbox"),
 
 	-- Navigation
-	require('plugin.mini_surround'),
-	require('plugin._leap'),
-	require('plugin._flash'),
-	require('plugin.picker'),
-	require('plugin.oil'),
-	require('plugin.neo_tree'),
-	require('plugin.harpoon2'),
+	require("plugin.mini_surround"),
+	require("plugin._flash"),
+	require("plugin.oil"),
+	require("plugin.neo_tree"),
+	require("plugin.harpoon2"),
 
-	-- Editing
-	require('plugin.undotree'),
-	require('plugin.treesitter_textobjects'),
+	-- Editing & Syntax
+	require("plugin.undotree"),
+	require("plugin.treesitter_textobjects"),
+	require("ui.treesitter"),
 
-	-- Syntax
-	require('ui.treesitter'),
-
-	-- LSP
-	require('lsp.lsp_config'),
-	require('lsp.blink_cmp'),
-	require('lsp._lazydev'),
-	require('plugin.conform'),
-	require('plugin.lint'),
-	require('plugin.trouble'),
-	require('plugin.java'), -- nvim-jdtls
+	-- LSP & Tooling
+	require("lsp.lsp_config"),
+	require("lsp.blink_cmp"),
+	require("lsp._lazydev"),
+	require("plugin.conform"),
+	require("plugin.lint"),
+	require("plugin.trouble"),
+	require("plugin.java"),
 
 	-- Git
-	require('plugin.diffview'),
-	require('plugin._neogit'),
-	require('ui._gitsigns'),
-	require('plugin.octo'),
+	require("plugin.diffview"),
+	require("plugin._neogit"),
+	require("ui._gitsigns"),
+	require("plugin.octo"),
 
 	-- UI
-	require('plugin.whichkey'),
-	require('ui._tabby'),
-	require('ui.nvim_web_devicons'),
-	require('ui.rainbow_delimiters'),
-	require('plugin.notify'),
-	require('plugin.noice'),
-	require('plugin.lualine'),
-    require('ui.render_markdown'),
+	require("plugin.whichkey"),
+	require("ui._tabby"),
+	require("ui.nvim_web_devicons"),
+	require("ui.rainbow_delimiters"),
+	require("plugin.noice"),
+	require("plugin.lualine"),
+	require("ui.render_markdown"),
+	require("ui._treesitter_context"),
+	require("ui.smear_cursor"),
 
-	-- Debug
-	require('plugin.dap'),
-
-	-- Languages
-	require('plugin.react'),
-	require('plugin.juce'),
-	require('plugin.runner'),
-	require('ui._treesitter_context'),
+	-- Debug & Languages
+	require("plugin.dap"),
+	require("plugin.react"),
+	require("plugin.juce"),
+	require("plugin.runner"),
+}, {
+	ui = { border = "rounded" },
+	change_detection = { notify = false },
+	checker = { enabled = false },
+	performance = {
+		cache = { enabled = true },
+		rtp = {
+			disabled_plugins = {
+				"gzip",
+				"matchit",
+				"netrwPlugin",
+				"tarPlugin",
+				"tohtml",
+				"tutor",
+				"zipPlugin",
+			},
+		},
+	},
 })
 
-require('checks')
+require("checks")
 
--- Apply saved theme (noir by default, <leader>tt to toggle)
-require('colorscheme').apply_saved_theme()
+-- Apply saved theme (gruvbox-material or noir; <leader>tt to toggle)
+require("colorscheme").apply_saved_theme()

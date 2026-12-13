@@ -1,168 +1,158 @@
-function Parse_termc(key) return vim.api.nvim_replace_termcodes(key, true, false, true) end
+local M = {}
 
-local tab = Parse_termc("<Tab>")
-local esc = Parse_termc("<Esc>")
-local cr = Parse_termc("<Cr>")
-local cc = Parse_termc("<c-c>")
-local up = Parse_termc("<Up>")
-
-
--- restart all lsp servers
-function RestartLspServers()
-	vim.cmd("LspRestart")
-	print("All lsp clients restarted")
+local function termcode(key)
+	return vim.api.nvim_replace_termcodes(key, true, false, true)
 end
 
-vim.api.nvim_create_user_command("RestartLspServers", function() RestartLspServers() end, {})
+local tab = termcode("<Tab>")
+local esc = termcode("<Esc>")
+local cr = termcode("<CR>")
 
-local function is_commandline_buf()
-	local bufname = (function()
-		local bufname = vim.api.nvim_buf_get_name(0)
-		return (bufname == ""
-			or bufname == nil
-			or vim.fn.match(bufname, '[[]Command Line[]]$') ~= -1)
-	end)()
-
-	local undo_ftplugin = (function()
-		local success, undo_plug_var = pcall(function() return vim.api.nvim_buf_get_var(0, "undo_ftplugin") end)
-		if not success then return false end
-		return undo_plug_var == "call VimFtpluginUndo()"
-	end)()
-
-	local filetype = (vim.bo[0].filetype == "vim")
-
-	return (filetype and bufname and undo_ftplugin)
-end
-
-function ClearTerm(reset)
-	vim.opt_local.scrollback = 1
-
-	vim.api.nvim_command("startinsert")
-	if reset == 1 then
-		vim.api.nvim_feedkeys("reset", 't', false)
-	else
-		vim.api.nvim_feedkeys("clear", 't', false)
+function M.current_dir()
+	if vim.bo.filetype == "oil" then
+		local ok, oil = pcall(require, "oil")
+		if ok then
+			local dir = oil.get_current_dir()
+			if dir and dir ~= "" then
+				return dir
+			end
+		end
 	end
-	vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('<cr>', true, false, true), 't', true)
+	local dir = vim.fn.expand("%:p:h"):gsub("^oil://", "")
+	return (dir ~= "" and vim.fn.isdirectory(dir) == 1) and dir or vim.fn.getcwd()
+end
 
-	-- Maximum lines for scrollback
+function M.open_warp(path)
+	vim.system({ "open", "-a", "Warp", path or vim.fn.getcwd() }, { detach = true })
+end
+
+function M.open_finder(path)
+	vim.system({ "open", path or vim.fn.getcwd() }, { detach = true })
+end
+
+function M.exit_to_file_path()
+	local dir = M.current_dir()
+	if dir ~= "" then
+		local f = io.open(vim.env.HOME .. "/.file_nvim_quit", "w")
+		if f then
+			f:write(dir)
+			f:close()
+		end
+	end
+	vim.cmd("qa!")
+end
+
+function M.restart_lsp(client_name)
+	local filter = client_name and { name = client_name } or nil
+	local clients = vim.lsp.get_clients(filter)
+	if #clients == 0 then
+		vim.notify("No matching LSP clients running", vim.log.levels.INFO)
+		return
+	end
+
+	local bufs = {}
+	for _, client in ipairs(clients) do
+		for bufnr in pairs(client.attached_buffers or {}) do
+			bufs[bufnr] = true
+		end
+		client:stop()
+	end
+
+	vim.defer_fn(function()
+		for bufnr in pairs(bufs) do
+			if vim.api.nvim_buf_is_valid(bufnr) then
+				vim.api.nvim_exec_autocmds("FileType", { buffer = bufnr })
+			end
+		end
+		vim.notify(
+			client_name and ("Restarted LSP: " .. client_name) or "All LSP clients restarted",
+			vim.log.levels.INFO
+		)
+	end, 300)
+end
+
+vim.api.nvim_create_user_command("RestartLspServers", function(opts)
+	M.restart_lsp(opts.args ~= "" and opts.args or nil)
+end, { nargs = "?", desc = "Restart LSP clients" })
+
+function M.clear_term(reset)
+	vim.opt_local.scrollback = 1
+	vim.cmd("startinsert")
+	vim.api.nvim_feedkeys((reset == 1 and "reset" or "clear") .. cr, "t", false)
 	vim.opt_local.scrollback = 10000
 end
 
-Exit_to_file_path = function() vim.cmd('qa!') end
-
-local cmdline_toggle = false
-function Cmdline_buff_control()
-	local is_commandline = is_commandline_buf()
-	local mode           = vim.api.nvim_get_mode().mode
-
-	if mode == "n" and not is_commandline then
-		vim.api.nvim_feedkeys(":" .. up, "t", false)
-		cmdline_toggle = false
+function M.manual_surround()
+	local input = vim.fn.input(">")
+	if input == "" then
 		return
 	end
-	if mode == "c" and not is_commandline then
-		if cmdline_toggle then
-			vim.api.nvim_feedkeys(esc, "t", false)
-			cmdline_toggle = false
-			return
-		end
-		vim.api.nvim_feedkeys(esc .. "q:k", "t", false)
-		return
-	end
-	if mode == "n" and is_commandline then
-		vim.api.nvim_feedkeys(cc .. cc .. ":" .. up, "t", false)
-		cmdline_toggle = true
-		return
-	end
-	if mode == "i" and is_commandline then
-		vim.api.nvim_feedkeys(cc .. cc, "t", false)
-		return
-	end
+	local input_end = input:gsub("%[", "]"):gsub("%(", ")"):gsub("%{", "}")
+	local expr = esc .. "`>a" .. input_end .. esc .. "`<i" .. input .. esc .. "lm<`>m>"
+	vim.api.nvim_feedkeys(expr, "xn", false)
 end
 
-function Manual_surround()
-	local function invert_simple(input_end)
-		input_end = string.gsub(input_end, '%[', ']')
-		input_end = string.gsub(input_end, '%(', ')')
-		input_end = string.gsub(input_end, '%{', '}')
-		return input_end
-	end
-	local function invert_vimscript()
+function M.block_indent()
+	local prev_expandtab = vim.o.expandtab
+	if prev_expandtab then
+		vim.o.expandtab = false
 	end
 
-	local input      = vim.fn.input('>')
-	local input_end  = invert_simple(input)
-	local expression = esc .. "`>a" .. input_end .. esc .. "`<i" .. input .. esc .. "lm<`>m>"
+	if vim.api.nvim_get_mode().mode ~= "\22" then
+		vim.o.expandtab = prev_expandtab
+		return
+	end
 
-	vim.api.nvim_feedkeys(expression, "xn", false)
-end
-
-function Block_indent()
-	-- This function is made to be executed with expandtab turned off
-	if vim.o.expandtab then vim.o.expandtab = false end
-	-- only executes the function if visual block mode is the active mode
-	if vim.api.nvim_get_mode().mode ~= "\22" then return end
-
-	-- local indent_size = vim.o.shiftwidth
 	local function reach_back(input)
-		local escaped = vim.fn.escape(input, '\\/.$^~[]{}()*+?|')
-		if vim.fn.strchars(escaped) == 1 then escaped = "[" .. escaped .. "]" end
+		local escaped = vim.fn.escape(input, "\\/.$^~[]{}()*+?|")
+		if vim.fn.strchars(escaped) == 1 then
+			escaped = "[" .. escaped .. "]"
+		end
 		vim.api.nvim_feedkeys(esc .. [[:silent g/\v%.l((]] .. escaped .. [[)|(^))/]] .. cr .. "N", "xn", false)
 		vim.cmd("noh")
 	end
 
-	local function create_target_col_table()
-		local out_positions = {}
-		local search = vim.fn.searchcount().total
-
-		for i = 1, search do
-			table.insert(out_positions, { vim.api.nvim_win_get_cursor(0)[1], vim.api.nvim_win_get_cursor(0)[2] })
+	local function collect_positions()
+		local positions = {}
+		local count = vim.fn.searchcount().total
+		for _ = 1, count do
+			local pos = vim.api.nvim_win_get_cursor(0)
+			table.insert(positions, { pos[1], pos[2] })
 			vim.api.nvim_feedkeys(esc .. "n", "xn", false)
 		end
-
-		return out_positions
+		return positions
 	end
 
-	local function calc_tabs_amount(col_cursor, col_pivot)
-		if col_cursor >= col_pivot then return 0 end
-
-		local first_tab_spaces = 4 - (col_cursor % 4)
-		local new_position = col_cursor + first_tab_spaces
-
-		if new_position >= col_pivot then return 1 end
-
-		local tabs_to_input = 1
-		while true do
-			new_position = new_position + 4
-			tabs_to_input = tabs_to_input + 1
-			if new_position >= col_pivot then return tabs_to_input end
+	local function calc_tabs(col_cursor, col_pivot)
+		if col_cursor >= col_pivot then
+			return 0
 		end
+		local step = 4 - (col_cursor % 4)
+		local pos = col_cursor + step
+		local tabs = 1
+		while pos < col_pivot do
+			pos = pos + 4
+			tabs = tabs + 1
+		end
+		return tabs
 	end
-
-
 
 	vim.api.nvim_feedkeys(esc .. [[:silent '<,'>g/\%V.\+/]] .. cr .. "n", "xn", false)
-	local positions = create_target_col_table()
-	local input = vim.fn.input('>')
-	
-	if input == "" or input == nil then return end
+	local positions = collect_positions()
+	local input = vim.fn.input(">")
 
-	for i = #positions, 1, -1 do
-		local cordinates = positions[i]
-		vim.api.nvim_win_set_cursor(0, { cordinates[1], cordinates[2] }) -- move the cursor the the col_pivot
-		reach_back(input)                                          -- use reach back
-
-		local col_pivot = cordinates[2]
-		local col_cursor = vim.api.nvim_win_get_cursor(0)[2]
-
-		local tabs_amount = calc_tabs_amount(col_cursor, col_pivot)
-
-		local tabs = ""
-		for i = 1, tabs_amount do tabs = tabs .. tab end
-
-		vim.api.nvim_feedkeys("i" .. tabs .. esc .. "l", "xn", false)
+	if input ~= "" then
+		for i = #positions, 1, -1 do
+			local coord = positions[i]
+			vim.api.nvim_win_set_cursor(0, { coord[1], coord[2] })
+			reach_back(input)
+			local tabs_count = calc_tabs(vim.api.nvim_win_get_cursor(0)[2], coord[2])
+			vim.api.nvim_feedkeys("i" .. string.rep(tab, tabs_count) .. esc .. "l", "xn", false)
+		end
 	end
 
 	vim.cmd("noh")
+	vim.o.expandtab = prev_expandtab
 end
+
+return M

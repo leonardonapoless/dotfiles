@@ -1,15 +1,12 @@
 return {
-	'mbbill/undotree',
-	lazy = true,
-	cmd = 'UndotreeToggle',
+	"mbbill/undotree",
+	cmd = "UndotreeToggle",
 	init = function()
-		-- Layout options goes from 1 to 4
 		vim.g.undotree_WindowLayout = 4
 		vim.g.undotree_SetFocusWhenToggle = 1
 		vim.g.undotree_SplitWidth = 40
 	end,
 	keys = {
-		{ '<leader>u', ':UndotreeToggle<CR>' },
+		{ "<leader>u", "<cmd>UndotreeToggle<cr>", desc = "Toggle Undotree" },
 	},
-	config = function() end
 }
